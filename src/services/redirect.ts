@@ -59,6 +59,8 @@ export async function handleRedirect(
   request: Request,
   domain: Domain, // Accept domain object instead of just domain name
   slug: string,
+  // Only waitUntil is used. Hono's c.executionCtx and the Workers ExecutionContext both satisfy it
+  // (workers-types v5 made ExecutionContext generic, so hono's type no longer matches it exactly).
   executionCtx?: Pick<ExecutionContext, 'waitUntil'>,
   matchedRoute?: string // New optional parameter for strict routing
 ): Promise<Response> {
